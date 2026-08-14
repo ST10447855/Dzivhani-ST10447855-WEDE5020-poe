@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+    content="Explore sample student accommodation options in Pretoria for IIE Rosebank College students.">
+
+  <title>Campus Connect Living | Accommodation</title>
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Header and Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+
+      <a class="brand" href="index.html">
+        <span class="brand-mark">CC</span>
+        <span class="brand-text">
+          <strong>Campus Connect Living</strong>
+          <span>Your Home While You Study.</span>
+        </span>
+      </a>
+
+      <button class="menu-btn" type="button" aria-label="Open navigation">☰</button>
+
+      <nav class="nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a class="active" href="accommodation.html">Accommodation</a>
+        <a href="enquiry.html">Enquiry</a>
+        <a href="faq.html">FAQ</a>
+        <a href="contact.html">Contact</a>
+        <a class="nav-cta" href="enquiry.html">Find a room</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- Page Introduction -->
+    <section class="page-hero">
+      <div class="container">
+
+        <span class="eyebrow">Rosebank College · Pretoria student accommodation</span>
+
+        <h1>Find your accommodation</h1>
+
+        <p>
+          Explore sample student accommodation options in Pretoria by area,
+          room type and monthly budget. The listings below are sample project
+          data created for the Campus Connect Living academic prototype.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- Accommodation Search and Results -->
+    <section class="content" id="results">
+      <div class="container">
+
+        <!-- Search and Filter Panel -->
+        <div class="panel" style="margin-bottom:24px">
+
+          <div class="section-head">
+
+            <div>
+              <h2>Search and filter</h2>
+
+              <p>
+                Use the filters to narrow down the sample accommodation listings
+                based on your preferred area, room type and budget.
+              </p>
+            </div>
+
+          </div>
+
+          <div class="filters">
+
+            <div class="field">
+              <label for="keyword-filter">Search</label>
+              <input id="keyword-filter" placeholder="e.g. Hatfield">
+            </div>
+
+            <div class="field">
+              <label for="location-filter">Area</label>
+
+              <select id="location-filter">
+                <option value="">All areas</option>
+                <option value="hatfield">Hatfield</option>
+                <option value="brooklyn">Brooklyn</option>
+                <option value="lynnwood">Lynnwood</option>
+                <option value="arcadia">Arcadia</option>
+                <option value="sunnyside">Sunnyside</option>
+              </select>
+
+            </div>
+
+            <div class="field">
+              <label for="type-filter">Room type</label>
+
+              <select id="type-filter">
+                <option value="">All types</option>
+                <option value="private">Private room</option>
+                <option value="shared">Shared room</option>
+              </select>
+
+            </div>
+
+            <div class="field">
+              <label for="budget-filter">Max budget</label>
+
+              <select id="budget-filter">
+                <option value="">Any</option>
+                <option value="4000">R4,000</option>
+                <option value="5000">R5,000</option>
+                <option value="6000">R6,000</option>
+                <option value="7000">R7,000</option>
+              </select>
+
+            </div>
+
+          </div>
+
+          <button id="clear-filters" class="btn btn-secondary" type="button">
+            Clear filters
+          </button>
+
+        </div>
+
+        <!-- Results Information -->
+        <div class="results-meta">
+
+          <span id="results-count"></span>
+
+          <span>
+            Sample listings · Pretoria
+          </span>
+
+        </div>
+
+        <!-- Accommodation Cards -->
+        <div id="property-list" class="cards"></div>
+
+        <div id="no-results" class="no-results">
+          No accommodation matches those filters. Try widening your budget
+          or choosing another area.
+        </div>
+
+        <!-- Safety Notice -->
+        <div class="notice" style="margin-top:24px">
+
+          <strong>Accommodation safety reminder:</strong>
+
+          These listings are fictional sample data created for the academic
+          prototype. They should not be interpreted as verified or confirmed
+          real properties.
+
+          Always verify real property information, ownership, rental terms,
+          availability and payment details before making a payment.
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Property Details Modal -->
+  <div id="property-modal" class="modal" onclick="if(event.target===this)closeProperty()">
+
+    <div class="modal-card">
+
+      <div class="modal-image"></div>
+
+      <div class="modal-body"></div>
+
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+
+    <div class="container footer-inner">
+
+      <div>
+
+        <a class="brand" href="index.html">
+
+          <span class="brand-mark">CC</span>
+
+          <span class="brand-text">
+            <strong style="color:#fff">Campus Connect Living</strong>
+            <span>Your Home While You Study.</span>
+          </span>
+
+        </a>
+
+        <p style="margin-top:15px">
+          A student accommodation concept designed to help
+          IIE Rosebank College students find suitable accommodation
+          in Pretoria in a simpler, safer and more convenient way.
+        </p>
+
+      </div>
+
+      <div>
+
+        <h3>Explore</h3>
+
+        <div class="footer-links">
+
+          <a href="accommodation.html">Accommodation</a>
+
+          <a href="enquiry.html">Make an enquiry</a>
+
+          <a href="faq.html">FAQ</a>
+
+          <a href="about.html">About us</a>
+
+        </div>
+
+      </div>
+
+      <div>
+
+        <h3>Contact</h3>
+
+        <div class="footer-links">
+
+          <a href="mailto:info@campusconnectliving.co.za">
+            info@campusconnectliving.co.za
+          </a>
+
+          <a href="tel:0120000000">
+            012 000 0000
+          </a>
+
+          <span>Pretoria, Gauteng, South Africa</span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="container footer-bottom">
+      © 2026 Campus Connect Living.
+      Academic prototype — accommodation details shown are sample project data.
+    </div>
+
+  </footer>
+
+  <script src="js/script.js"></script>
+
+</body>
+
+</html>
