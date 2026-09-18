@@ -1,3 +1,6 @@
+/* Campus Connect Living - shared responsive stylesheet.
+   The layout uses Grid and Flexbox, with 900px and 680px breakpoints
+   for tablet and mobile screens. */
 
 :root{
   --ink:#18212b;
@@ -15,6 +18,7 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+/* Base element styles and responsive media defaults */
 a{color:inherit}
 img{max-width:100%;display:block}
 .container{width:min(1180px,92%);margin:auto}
@@ -30,6 +34,7 @@ img{max-width:100%;display:block}
 .nav .nav-cta{background:var(--brand);color:#fff;padding:10px 16px;border-radius:10px}
 .menu-btn{display:none;border:0;background:none;font-size:25px;cursor:pointer}
 main{min-height:70vh}
+/* Hero section and primary call-to-action layout */
 .hero{padding:72px 0 58px;background:linear-gradient(135deg,#e9f1f6,#f8f5ec)}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:center}
 .eyebrow{display:inline-flex;gap:8px;align-items:center;color:var(--brand);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:14px}
@@ -45,6 +50,7 @@ main{min-height:70vh}
 .hero-visual:after{content:"";position:absolute;inset:auto 18px 18px 18px;background:rgba(255,255,255,.94);border-radius:14px;padding:18px;height:88px;box-shadow:0 8px 24px rgba(0,0,0,.08)}
 .hero-card{position:absolute;z-index:2;left:32px;right:32px;bottom:32px;background:#fff;padding:16px;border-radius:14px}
 .hero-card strong{font-size:16px}.hero-card small{color:var(--muted)}
+/* Search controls */
 .search-wrap{margin-top:-24px;position:relative;z-index:3}
 .search-box{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr 1fr 1fr auto;gap:12px}
 .field label{display:block;font-size:12px;font-weight:800;color:#5b6570;margin-bottom:5px}
@@ -57,6 +63,7 @@ main{min-height:70vh}
 .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
 .stat strong{display:block;font-size:28px;color:var(--brand)}
 .stat span{color:var(--muted);font-size:14px}
+/* Accommodation cards and supporting content grids */
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .property-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 18px rgba(25,42,56,.05);transition:.2s}
 .property-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
@@ -73,6 +80,7 @@ main{min-height:70vh}
 .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
 .trust-card{background:#fff;border:1px solid var(--line);padding:25px;border-radius:14px}
 .icon{width:42px;height:42px;border-radius:11px;background:#eaf1f5;color:var(--brand);display:grid;place-items:center;font-weight:900;margin-bottom:14px}
+/* Internal page headers and content panels */
 .page-hero{padding:55px 0;background:linear-gradient(135deg,#edf3f7,#f8f4e9)}
 .page-hero h1{font-size:44px;letter-spacing:-1.2px;margin-bottom:10px}
 .page-hero p{color:var(--muted);max-width:760px}
@@ -87,6 +95,7 @@ main{min-height:70vh}
 .filters{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:12px;margin-bottom:28px}
 .results-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:var(--muted);font-size:14px}
 .no-results{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--muted)}
+/* Form layout - two columns on larger screens, one on mobile */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .form-group.full{grid-column:1/-1}
 .form-group label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
@@ -110,6 +119,7 @@ textarea.form-control{min-height:140px;resize:vertical}
 .footer p,.footer a{color:#aebbc5;font-size:14px;text-decoration:none}
 .footer-links{display:grid;gap:7px}
 .footer-bottom{border-top:1px solid rgba(255,255,255,.12);padding:16px 0;color:#93a1ab;font-size:13px}
+/* Property details modal */
 .modal{display:none;position:fixed;inset:0;background:rgba(10,20,28,.65);z-index:50;padding:30px;overflow:auto}
 .modal.show{display:grid;place-items:center}
 .modal-card{width:min(720px,100%);background:#fff;border-radius:18px;overflow:hidden}
@@ -118,6 +128,7 @@ textarea.form-control{min-height:140px;resize:vertical}
 .modal-close{float:right;border:0;background:#eef2f5;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:20px}
 .toast{position:fixed;right:22px;bottom:22px;background:#182b39;color:#fff;padding:14px 18px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:60}
 .toast.show{display:block}
+/* Tablet breakpoint: simplify multi-column layouts */
 @media(max-width:900px){
   .hero-grid,.content-grid,.contact-grid{grid-template-columns:1fr}
   .cards{grid-template-columns:repeat(2,1fr)}
@@ -126,6 +137,7 @@ textarea.form-control{min-height:140px;resize:vertical}
   .search-box .btn{width:100%}
   .footer-inner{grid-template-columns:1fr 1fr}
 }
+/* Mobile breakpoint: collapse navigation and content to one column */
 @media(max-width:680px){
   .header-inner{min-height:68px}
   .menu-btn{display:block}
@@ -144,3 +156,30 @@ textarea.form-control{min-height:140px;resize:vertical}
   .page-hero h1{font-size:36px}
   .footer-inner{grid-template-columns:1fr}
 }
+
+/* Part 2 accessibility and interaction states */
+a:focus-visible, button:focus-visible, input:focus, select:focus, textarea:focus {
+  outline: 3px solid rgba(214,168,79,.45);
+  outline-offset: 2px;
+}
+.btn:active, .nav a:active { transform: translateY(1px); }
+.nav .nav-cta:focus-visible { color:#fff; background:#0e2e49; }
+.btn-secondary:hover, .btn-secondary:focus-visible { background:#edf2f5; }
+.panel-spaced { margin-bottom: 1.5rem; }
+.section-white { background:#fff; }
+.mt-sm { margin-top:1.1rem; }
+.notice-spaced { margin-top:1.5rem; }
+.property-image img { width:100%; height:100%; object-fit:cover; }
+@media (max-width: 900px) {
+  .hero h1 { font-size: clamp(2.5rem, 8vw, 4rem); }
+  .section-head h2 { font-size: 1.9rem; }
+}
+@media (max-width: 680px) {
+  .container { width: 90%; }
+  .brand-text strong { font-size: .9rem; }
+  .hero p { font-size: 1rem; }
+  .btn { width: 100%; }
+  .hero-actions .btn { width: auto; }
+}
+.footer-brand-name { color:#fff; }
+.footer-intro { margin-top:1rem; }

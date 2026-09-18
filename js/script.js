@@ -1,3 +1,5 @@
+// Campus Connect Living prototype interactions.
+// Property data is sample academic-project content; no real booking is created.
 
 const properties = [
   {
@@ -8,7 +10,7 @@ const properties = [
     price:3900,
     type:"private",
     distance:"1.1 km from campus",
-    image:"images/properties/hatfield.svg",
+    image:"https://images.unsplash.com/photo-1774226905114-1daa47ee03dc?auto=format&fit=crop&q=80",
     description:"Comfortable student accommodation close to shops, restaurants, public transport and educational institutions.",
     features:["Furnished","Wi-Fi","Study area","Laundry","Secure access"]
   },
@@ -20,7 +22,7 @@ const properties = [
     price:4200,
     type:"private",
     distance:"2.0 km from campus",
-    image:"images/properties/brooklyn.svg",
+    image:"https://images.unsplash.com/photo-1721521906533-7d763cbcd0a4?auto=format&fit=crop&q=80",
     description:"A modern student living option with convenient access to educational institutions, shopping centres and public transport.",
     features:["Furnished","Wi-Fi","Study area","Parking","Controlled access"]
   },
@@ -32,7 +34,7 @@ const properties = [
     price:4500,
     type:"private",
     distance:"3.2 km from campus",
-    image:"images/properties/lynnwood.svg",
+    image:"https://images.unsplash.com/photo-1721521907639-d1d5164ac013?auto=format&fit=crop&q=80",
     description:"A comfortable student accommodation option in Lynnwood with easy access to transport and nearby services.",
     features:["Private room","Wi-Fi","Laundry","Study space","Secure access"]
   },
@@ -44,7 +46,7 @@ const properties = [
     price:3700,
     type:"shared",
     distance:"4.0 km from campus",
-    image:"images/properties/arcadia.svg",
+    image:"https://images.unsplash.com/photo-1499955085172-a104c9463ece?auto=format&fit=crop&q=80",
     description:"An affordable shared-living option for students who want convenient access to public transport and essential services.",
     features:["Shared room","Wi-Fi","Study area","Kitchen","Laundry"]
   },
@@ -56,17 +58,20 @@ const properties = [
     price:3800,
     type:"private",
     distance:"4.5 km from campus",
-    image:"images/properties/sunnyside.svg",
+    image:"https://images.unsplash.com/photo-1499955085172-a104c9463ece?auto=format&fit=crop&q=80",
     description:"Affordable student accommodation near public transport, shops, restaurants and other essential services.",
     features:["Private room","Wi-Fi","Kitchen","Laundry","Secure access"]
   }
 ];
 
+// Format prices consistently for the South African rand display.
 function money(value){return "R"+value.toLocaleString("en-ZA");}
 
+// Build one accommodation card, including responsive image attributes.
 function propertyCard(p){
   return `<article class="property-card" data-area="${p.area}" data-type="${p.type}" data-price="${p.price}">
-    <div class="property-image" style="background-image:url('${p.image}')">
+    <div class="property-image">
+      <img src="${p.image}&w=960" srcset="${p.image}&w=640 640w, ${p.image}&w=960 960w" sizes="(max-width: 680px) 90vw, (max-width: 900px) 45vw, 31vw" alt="Illustrative student accommodation photo for ${p.name}" loading="lazy">
       <span class="property-badge">Student accommodation</span>
     </div>
     <div class="property-body">
@@ -98,6 +103,7 @@ function renderProperties(list=properties){
   if(empty) empty.style.display=list.length?"none":"block";
 }
 
+// Filter sample listings by the controls on the accommodation page.
 function filterProperties(){
   const area=document.querySelector("#location-filter")?.value || "";
   const type=document.querySelector("#type-filter")?.value || "";
@@ -112,6 +118,7 @@ function filterProperties(){
   renderProperties(list);
 }
 
+// Carry the home-page search choices to the accommodation results page.
 function bindSearch(){
   const form=document.querySelector("#property-search");
   if(!form) return;
@@ -142,6 +149,7 @@ function initAccommodation(){
   });
 }
 
+// Populate and open the property details modal.
 function openProperty(id){
   const p=properties.find(x=>x.id===id);
   if(!p) return;
@@ -167,11 +175,17 @@ function closeProperty(){
 }
 window.addEventListener("keydown",e=>{if(e.key==="Escape")closeProperty()});
 
+// Toggle the mobile navigation and keep its ARIA state in sync.
 function initMenu(){
   const btn=document.querySelector(".menu-btn"), nav=document.querySelector(".nav");
-  if(btn && nav) btn.addEventListener("click",()=>nav.classList.toggle("open"));
+  if(btn && nav) btn.addEventListener("click",()=>{
+    const open=nav.classList.toggle("open");
+    btn.setAttribute("aria-expanded",open?"true":"false");
+    btn.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  });
 }
 
+// Make FAQ answers keyboard-accessible and expose their expanded state.
 function initFAQ(){
   document.querySelectorAll(".faq-question").forEach(btn=>{
     btn.addEventListener("click",()=>{
@@ -182,6 +196,7 @@ function initFAQ(){
   });
 }
 
+// Demo-only form feedback; this prototype does not send data to a server.
 function initForms(){
   document.querySelectorAll("form[data-demo-form]").forEach(form=>{
     form.addEventListener("submit",e=>{
